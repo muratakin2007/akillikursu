@@ -1,4 +1,15 @@
 [
+           {
+    "id": "okulsergi",
+    "grupId": "okulsergi3d",
+    "surumTipi": "Onerilen",
+    "adi": "Okul Sergi 3D",
+    "url": "https://akilliderssaati.netlify.app/",
+    "duyur": "YENİ",
+    "kategori": "Sanat",
+    "ikon": "🏛️",
+    "aciklama": "öğrencilerin resimlerini, fotoğraflarını, videolarını ve yazılarını gezilebilir bir okul sergisinde bir araya getirmenizi sağlar. Salonları dilediğiniz gibi hazırlayabilir, eserleri duvarlara yerleştirebilir ve tamamlanan sergiyi başkalarıyla paylaşabilirsiniz."
+  }, 
           {
     "id": "akilliDersSaati-v1.0",
     "grupId": "AkilliDersSaati",
