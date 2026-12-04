@@ -1,4 +1,15 @@
 [
+               {
+    "id": "perde",
+    "grupId": "akilliperde",
+    "surumTipi": "Onerilen",
+    "adi": "Akıllı Perde v20",
+    "url": "https://drive.google.com/drive/folders/1x2Gs4H-eQiQapbXlPqoevh0WsZvp2JUK",
+    "duyur": "YENİ",
+    "kategori": "Ofis",
+    "ikon": "🖥️",
+    "aciklama": "Windows 10/11 bilgisayarınızdan projeksiyon, akıllı televizyon veya ikinci monitörü yönetmenizi sağlayan, öğretmenler için geliştirilmiş bir ders kontrol uygulamasıdır. Bilgisayarınızda hazırlık yaparken öğrencilerin ikinci ekranda ne göreceğini seçebilir; istediğiniz program penceresini projeksiyona gönderebilir, ekranı renkli Perde ile örtebilir, çizim ve metin ekleyebilir, spot ışığıyla dikkat çekebilirsiniz."
+  }, 
            {
     "id": "okulsergi",
     "grupId": "okulsergi3d",
