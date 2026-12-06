@@ -170,6 +170,7 @@
     "surumTipi": "Onerilen",
     "adi": "Listeleyici v3.0",
     "url": "https://listeleyici.netlify.app/30/",
+    "duyur": "YENİ",
     "kategori": "E-Okul",
     "ikon": "📝",
     "aciklama": "e-Okul’dan alınan PDF sınıf listelerini kolayca düzenleyerek Excel (.xlsx), Word (.docx), PDF (.pdf) ve TXT (.txt) formatlarına dönüştürmek için geliştirilmiş, kapsamlı ve kullanımı kolay bir uygulamadır. Gelişmiş arama ve filtreleme, öğrenci seçimi, özelleştirilebilir sütunlar, not alanları, 6 hazır renk teması ve ayrıntılı sayfa düzeni seçenekleriyle ihtiyaçlarınıza uygun listeler oluşturabilirsiniz. Excel, Word ve PDF çıktılarında her sınıfın yeni bir sayfadan başlamasını sağlayabilir, çalışmalarınızı .listeleyici proje dosyası olarak kaydedip daha sonra kaldığınız yerden devam edebilirsiniz. Sınıf, kulüp, gezi ve benzeri listeleri hızlı ve düzenli biçimde hazırlamanızı sağlayan Listeleyici v3.0, kurulum gerektirmeden tarayıcıda çalışır; tüm veriler cihazınızda işlenir ve herhangi bir sunucuya gönderilmez."
