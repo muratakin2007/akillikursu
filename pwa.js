@@ -143,7 +143,7 @@
         navigator.serviceWorker.register('./sw.js', {updateViaCache:'none'}).then(reg => {
             let lastCheck = Date.now();
             const check = () => { if (!document.hidden && navigator.onLine && Date.now()-lastCheck > 300000) { lastCheck=Date.now(); reg.update().catch(()=>{}); } };
-            document.addEventListener('visibilitychange',check); window.addEventListener('online',check);
+            document.addEventListener('visibilitychange',check); window.addEventListener('online', () => { lastCheck=Date.now(); reg.update().catch(()=>{}); });
         }).catch(error => console.warn('PWA kaydı başarısız:',error));
     }
 })();

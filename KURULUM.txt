@@ -1,47 +1,51 @@
-AKILLI KÜRSÜ – AKILLI PWA v1.1
+AKILLI KÜRSÜ – AKILLI PWA v1.2
 
 NETLIFY KURULUMU
 1. ZIP dosyasını açın. Tüm dosya ve klasörleri aynı yayın kökünde tutun.
 2. Mevcut Akıllı Kürsü Netlify projenize klasörün içeriğini yükleyin.
-   Özel mevcut _headers/_redirects kurallarınız varsa bunları birleştirin.
-3. HTTPS adresinde internet açıkken sayfayı ziyaret edin. Eski sürüm
-   kullanılıyorsa service worker güncellemesinin ardından sayfayı yeniden açın.
+   Özel _headers/_redirects kurallarınız varsa birleştirin.
+3. HTTPS adresinde internet açıkken ziyaret edin. Daha önce kurulu PWA varsa
+   service worker güncellemesi için uygulamayı kapatıp yeniden açın.
+   Eski simge cihazın ana ekranında kalırsa kaldırıp yeniden ekleyin.
 
-YENİ KURULUM ASİSTANI
-- Ana sayfada Ana Ekrana Ekle / Uygulamayı Yükle düğmesi yer alır.
-- Tarayıcı bir yerleşik kurulum olayı sunarsa düğme doğrudan onu açar.
-- iPhone/iPad, Android ve masaüstü için simgeli kurulum rehberi bulunur.
-- Uygulama içi tarayıcılar algılanabildiğinde normal tarayıcıya geçiş rehberi
-  gösterilir. Adres kopyalanabilir; otomatik dış tarayıcı açılması garanti değildir.
-- Tarayıcı desteklemiyorsa yalnızca kısayol oluşabilir veya kurulum mümkün olmayabilir.
-- Öneri kapatılırsa 7 gün boyunca gizlenir; menüden her zaman açılabilir.
-- Uygulama bağımsız modda açıldığında kurulum önerisi gizlenir. Başka tarayıcıda
-  kurulum durumu kesin olarak tespit edilemeyebilir.
+v1.2 YENİLİKLERİ
+- Mevcut kart tasarımı, renkler, düzen, arama, favoriler, paylaşım, kategori,
+  yazı boyutu ve sütun ayarları korunmuştur.
+- Tüm Sürümler düğmesi yalnızca birden fazla sürümü olan ana uygulama
+  kartlarında gösterilir. Tek sürümlü kartlarda HTML hidden niteliği ve
+  öncelikli CSS kuralı ile gizlenir. Grup bilgisi projeler.json'dan okunur.
+- Beş adet güncel 3D simge, dosya adları korunarak dahil edilmiştir.
+- PWA kurulumu için v1.1 akıllı kurulum asistanı korunmuştur.
+- Çevrimdışıyken bağlantı geri geldiğinde hemen sunucuya istek yapılır.
+  Güncelleme sırasında Çevrimdışı / Veriler güncelleniyor uyarısı gösterilir.
+  Geçerli veri alınır ve cihazda saklanırsa başarı bildirimi 3 saniye görünür.
+- Sunucuya ulaşılamazsa, JSON bozuksa veya yanıt önbellekten geldiyse son
+  geçerli veri korunur ve çevrimdışı uyarısı kaldırılmaz.
+- Açılış, yeniden bağlantı, ön plana dönüş ve periyodik kontrollerle yenilenir.
+  Görünürken normal kontrol 60 saniyede bir; başarısız denemelerde 15, 30,
+  ardından 60 saniye. Arka planda periyodik kontroller durur.
+- Aynı anda tek veri yenileme yürütülür. Bağlantı kesildiğinde aktif istek
+  iptal edilir; geri döndüğünde yeni kontrol yapılır. Liste değişmedikçe
+  kartlar yeniden çizilmez. Güncel veri kaydedilemezse depolama uyarısı çıkar.
+- Aynı manifest kimliği ve eski katalog saklama alanı korunur. Site dışı
+  uygulamaların çevrimdışı çalışması kendi altyapılarına bağlıdır.
+- Cihazın tarayıcı depolaması temizlenirse yeniden internet gerekebilir.
 
-GÜNCELLEME VE ÇEVRİMDIŞI
-- projeler.json dosyasını güncellemeniz yeterlidir. Açılışta, bağlantı geri
-  geldiğinde, uygulamaya dönüldüğünde (en az 10 saniye geçmişse) ve uygulama
-  görünürken 60 saniyede bir veri yenilemesi denenir.
-- Son geçerli liste cihazda Cache Storage ve localStorage ile saklanır.
-- Bağlantı kesildiğinde üstte Çevrimdışı uyarısı görünür. Arama, kategoriler,
-  favoriler, tema ve kayıtlı katalog çalışabilir.
-- Dış bağlantılar ayrı sitelerdir; onların çevrimdışı çalışması garanti edilmez.
-- Depolama silinirse yeniden internet gerekebilir.
-- Arayüz kaynakları değişirse sw.js içindeki SHELL sürümünü artırın.
+YAYINDAN SONRA KONTROL
+1. Android ve iPhone'da ana ekrana ekleyin. Yeni 3D simgeyi kontrol edin.
+2. PratikPDF gibi çok sürümlü ve Okul Sergi 3D gibi tek sürümlü uygulamalara
+   bakın. Yalnızca birincide Tüm Sürümler düğmesi görünmeli.
+3. İnternet açıkken kataloğu yükleyin. Uçak modunu açın ve uygulamayı yeniden
+   açın. Katalog ve arama çalışmalı; Çevrimdışı uyarısı görünmeli.
+4. Uçak modunu kapatın. Güncel liste alındıktan sonra uyarı kalkmalı.
+5. projeler.json'a geçici bir farklı sürüm ekleyip yayınlayın. Uygulamayı
+   ön plana alın; yeni sürüm sayısını kontrol edin. Test kaydını kaldırın.
+6. Sunucu erişimi kesildiğinde kayıtlı listenin korunduğunu doğrulayın.
 
 TEST DURUMU
-- JavaScript sözdizimi, HTML ID/manifest referansları ve kurulum kararları
-  simülasyonla kontrol edildi. Gerçek Chromium sayfa testi ortamın erişim
-  politikası nedeniyle yapılamadı; fiziksel iPhone/Android testi yapılmadı.
-- Manifest kurulum ekranı ekran görüntüleri gerçek görsel doğrulama yapılamadığı
-  için eklenmedi. Mevcut PNG simgeleri ve manifest kimliği korundu.
-
-YAYINDAN SONRA TEST
-1. Android Chrome'da ana sayfadan Ana Ekrana Ekle'yi seçin; yerleşik pencereyi
-   ya da rehberi kontrol edin. iPhone Safari ve Chrome'da rehberi izleyin.
-2. Ana ekrandaki simgeden açın; kurulum önerisi gizlenmelidir.
-3. İnternet açıkken kataloğu yükleyin. Uçak modunda kapatıp yeniden açın;
-   kayıtlı katalog ve arama çalışmalı, Çevrimdışı çubuğu görünmelidir.
-4. İnterneti açın; katalog güncellenmeli ve uyarı kalkmalıdır.
-5. Tarayıcıdaki kurulum çubuğunu kapatıp yeniden açın; öneri gizli kalmalı,
-   menüden kurulum rehberine ulaşılmalıdır.
+- JavaScript sözdizimi, simge boyutları ve v1.1 ile dosya karşılaştırması OK.
+- Node simülasyonları: katalog gruplama, değişmeyen veri, çevrimdışı durum,
+  bozuk JSON ve önbellek yanıtı, yeniden bağlantı, sürüm ekleme/çıkarma,
+  cihazda veri saklama, service worker ağ/önbellek ayrımı başarılı.
+- Chromium yerel site erişimi ortam politikası tarafından engellendi.
+  Gerçek tarayıcıda görsel kontrol ve fiziksel cihaz testleri yapılmadı.
