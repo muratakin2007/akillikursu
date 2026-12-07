@@ -1,31 +1,47 @@
-AKILLI KÜRSÜ – PWA SÜRÜMÜ
+AKILLI KÜRSÜ – AKILLI PWA v1.1
 
 NETLIFY KURULUMU
-1. ZIP dosyasını açın. index.html, projeler.json, styles.css, pwa.js,
-   sw.js, manifest.webmanifest, _headers, _redirects ve icons klasörü aynı
-   yayın kökünde kalmalıdır.
-2. Mevcut Akıllı Kürsü Netlify sitesine bu klasörün içeriğini yükleyin.
-   Özel mevcut _headers/_redirects kurallarınız varsa yeni kurallarla birleştirin.
-3. HTTPS adresinde uygulamayı açın; ilk ziyaret sırasında internet açık olmalıdır.
-4. Android: Menü > Uygulamayı Yükle veya Chrome > Ana ekrana ekle.
-   iPhone/iPad: Safari > Paylaş > Ana Ekrana Ekle.
-   Masaüstü: Chrome/Edge yükleme simgesi veya tarayıcı menüsü.
+1. ZIP dosyasını açın. Tüm dosya ve klasörleri aynı yayın kökünde tutun.
+2. Mevcut Akıllı Kürsü Netlify projenize klasörün içeriğini yükleyin.
+   Özel mevcut _headers/_redirects kurallarınız varsa bunları birleştirin.
+3. HTTPS adresinde internet açıkken sayfayı ziyaret edin. Eski sürüm
+   kullanılıyorsa service worker güncellemesinin ardından sayfayı yeniden açın.
+
+YENİ KURULUM ASİSTANI
+- Ana sayfada Ana Ekrana Ekle / Uygulamayı Yükle düğmesi yer alır.
+- Tarayıcı bir yerleşik kurulum olayı sunarsa düğme doğrudan onu açar.
+- iPhone/iPad, Android ve masaüstü için simgeli kurulum rehberi bulunur.
+- Uygulama içi tarayıcılar algılanabildiğinde normal tarayıcıya geçiş rehberi
+  gösterilir. Adres kopyalanabilir; otomatik dış tarayıcı açılması garanti değildir.
+- Tarayıcı desteklemiyorsa yalnızca kısayol oluşabilir veya kurulum mümkün olmayabilir.
+- Öneri kapatılırsa 7 gün boyunca gizlenir; menüden her zaman açılabilir.
+- Uygulama bağımsız modda açıldığında kurulum önerisi gizlenir. Başka tarayıcıda
+  kurulum durumu kesin olarak tespit edilemeyebilir.
 
 GÜNCELLEME VE ÇEVRİMDIŞI
-- projeler.json içeriğini aynı dosya adında güncellemeniz yeterlidir. Açılışta,
-  bağlantı geri geldiğinde, uygulamaya dönüldüğünde (en az 10 saniye geçmişse)
-  ve uygulama görünürken 60 saniyede bir veri yenilemesi denenir.
-- Ağdan gelen geçerli liste Cache Storage ve localStorage ile saklanır.
-  Bağlantı yoksa veya sunucuya erişilemiyorsa en son kayıt gösterilir.
-- Çevrimdışı durumda üstte uyarı ve varsa son kayıt zamanı görünür.
-- Arama, kategoriler, favoriler, tema ve liste görüntüleme cihazda çalışır.
-- Dış bağlantılar ayrı sitelerdir; bunların çevrimdışı çalışması garanti edilmez.
-- Tarayıcı depolaması silinirse ilk kurulum için yeniden internet gerekir.
-- Arayüzün kaynak dosyalarını değiştirirseniz sw.js içindeki SHELL sürümünü
-  artırın (örn. v1.0.1); yeni sürüm bir sonraki açılışta etkinleşir.
-- Harici CSS ve font bağımlılıkları kaldırılmıştır; sistem yazı tipi kullanılır.
+- projeler.json dosyasını güncellemeniz yeterlidir. Açılışta, bağlantı geri
+  geldiğinde, uygulamaya dönüldüğünde (en az 10 saniye geçmişse) ve uygulama
+  görünürken 60 saniyede bir veri yenilemesi denenir.
+- Son geçerli liste cihazda Cache Storage ve localStorage ile saklanır.
+- Bağlantı kesildiğinde üstte Çevrimdışı uyarısı görünür. Arama, kategoriler,
+  favoriler, tema ve kayıtlı katalog çalışabilir.
+- Dış bağlantılar ayrı sitelerdir; onların çevrimdışı çalışması garanti edilmez.
+- Depolama silinirse yeniden internet gerekebilir.
+- Arayüz kaynakları değişirse sw.js içindeki SHELL sürümünü artırın.
 
-TEST
-JavaScript sözdizimi, service worker ağ/cache akışı ve geçersiz veri senaryosu
-simülasyonla kontrol edildi. Gerçek tarayıcı/telefon testi bu ortamda yapılamadı.
-Yayın sonrasında telefonunuzda uçak modu ve tekrar bağlantı testi yapın.
+TEST DURUMU
+- JavaScript sözdizimi, HTML ID/manifest referansları ve kurulum kararları
+  simülasyonla kontrol edildi. Gerçek Chromium sayfa testi ortamın erişim
+  politikası nedeniyle yapılamadı; fiziksel iPhone/Android testi yapılmadı.
+- Manifest kurulum ekranı ekran görüntüleri gerçek görsel doğrulama yapılamadığı
+  için eklenmedi. Mevcut PNG simgeleri ve manifest kimliği korundu.
+
+YAYINDAN SONRA TEST
+1. Android Chrome'da ana sayfadan Ana Ekrana Ekle'yi seçin; yerleşik pencereyi
+   ya da rehberi kontrol edin. iPhone Safari ve Chrome'da rehberi izleyin.
+2. Ana ekrandaki simgeden açın; kurulum önerisi gizlenmelidir.
+3. İnternet açıkken kataloğu yükleyin. Uçak modunda kapatıp yeniden açın;
+   kayıtlı katalog ve arama çalışmalı, Çevrimdışı çubuğu görünmelidir.
+4. İnterneti açın; katalog güncellenmeli ve uyarı kalkmalıdır.
+5. Tarayıcıdaki kurulum çubuğunu kapatıp yeniden açın; öneri gizli kalmalı,
+   menüden kurulum rehberine ulaşılmalıdır.

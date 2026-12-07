@@ -20,6 +20,7 @@
     <link rel="icon" type="image/png" href="./icons/icon-192.png">
     <link rel="apple-touch-icon" href="./icons/apple-touch-icon.png">
     <link rel="stylesheet" href="./styles.css">
+    <link rel="stylesheet" href="./pwa-install.css">
 
     <script>
         try {
@@ -160,13 +161,11 @@
         html {
             transition: font-size 0.2s ease;
         }
-        #ak-network-bar[hidden], #ak-install-btn[hidden], #ak-install-help[hidden] { display:none !important; }
+        #ak-network-bar[hidden], #ak-install-btn[hidden] { display:none !important; }
         #ak-network-bar { display:flex; align-items:center; justify-content:center; gap:.6rem; flex-wrap:wrap; padding:.65rem 1rem; background:#fef3c7; color:#78350f; border-top:1px solid #fcd34d; font-size:.875rem; text-align:center; }
         .dark #ak-network-bar { background:#422006; color:#fde68a; border-color:#92400e; }
         #ak-network-bar svg { flex-shrink:0; width:1.15rem; height:1.15rem; }
         #ak-network-detail { font-size:.78rem; }
-        #ak-install-help { padding:.8rem 1rem; font-size:.8rem; line-height:1.5; color:#475569; background:#eff6ff; margin:.3rem .75rem; border-radius:.75rem; }
-        .dark #ak-install-help { color:#bfdbfe; background:#172554; }
         .animate-fadeIn { animation: fadeInUp .2s ease-out; }
     </style>
 </head>
@@ -244,9 +243,8 @@
                         <hr class="border-slate-100 dark:border-slate-800 my-2">
                         <button id="ak-install-btn" hidden class="w-full flex items-center space-x-3 px-4 py-4 hover:bg-slate-50 dark:hover:bg-slate-800/60 text-blue-600 dark:text-blue-400 font-bold">
                             <svg class="h-5 w-5" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></svg>
-                            <span>Uygulamayı Yükle</span>
+                            <span id="ak-menu-install-label">Ana Ekrana Ekle</span>
                         </button>
-                        <div id="ak-install-help" hidden role="status"></div>
                         <button id="mobileAboutBtn" class="w-full flex items-center space-x-3 px-4 py-4 hover:bg-slate-50 dark:hover:bg-slate-800/60 text-slate-700 dark:text-slate-400 font-medium">
                             <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" /></svg>
                             <span>Hakkında</span>
@@ -261,6 +259,14 @@
             <strong>Çevrimdışı</strong><span id="ak-network-detail">Kayıtlı uygulama listesi gösteriliyor.</span>
         </div>
     </header>
+
+    <section id="ak-install-banner" class="ak-install-banner" aria-label="Uygulamayı yükle" hidden>
+        <img src="./icons/icon-192.png" alt="" width="48" height="48" class="ak-app-icon">
+        <div class="ak-banner-copy"><strong id="ak-banner-title">Akıllı Kürsü cebinizde!</strong><span>Hızlı erişim, internetsiz uygulama kataloğu.</span></div>
+        <button type="button" id="ak-banner-install" class="ak-primary"> <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></svg><span id="ak-banner-label">Ana Ekrana Ekle</span></button>
+        <button type="button" id="ak-banner-dismiss" class="ak-icon-btn" aria-label="Kurulum önerisini 7 gün gizle" title="Daha sonra">×</button>
+    </section>
+    <div id="ak-install-notice" class="ak-install-notice" role="status" aria-live="polite" hidden></div>
 
     <main class="w-full px-4 sm:px-8 lg:px-12 2xl:px-24 mx-auto py-12 md:py-20 flex-grow z-10">
         
@@ -1785,6 +1791,7 @@
         });
 
         window.addEventListener('keydown', (e) => {
+            if (document.getElementById('ak-install-dialog')?.open) return;
             const searchBar = document.getElementById('searchBar');
             
             if (searchBar && searchBar.value.length > 0 && (e.key === 'Escape' || (e.altKey && e.key === 'Backspace'))) {
@@ -1836,6 +1843,20 @@
             }
         });
     </script>
+    <dialog id="ak-install-dialog" aria-labelledby="ak-dialog-title" class="ak-install-dialog">
+        <div class="ak-dialog-inner">
+            <button type="button" id="ak-dialog-close" class="ak-icon-btn ak-dialog-close" aria-label="Kurulum rehberini kapat">×</button>
+            <div class="ak-dialog-heading"><img src="./icons/icon-192.png" alt="" width="64" height="64" class="ak-app-icon"><h2 id="ak-dialog-title">Ana ekranınıza ekleyin</h2><p id="ak-dialog-subtitle">Akıllı Kürsü · Ücretsiz · Çevrimdışı katalog</p><span id="ak-device-label" class="ak-device-label"></span></div>
+            <div id="ak-dialog-message" class="ak-guide-message" hidden></div>
+            <ol id="ak-guide-steps" class="ak-guide-steps"></ol>
+            <button type="button" id="ak-native-install" class="ak-primary ak-wide" hidden>Şimdi yükle</button>
+            <button type="button" id="ak-copy-link" class="ak-secondary ak-wide">Bağlantıyı kopyala</button>
+            <input id="ak-manual-link" class="ak-manual-link" aria-label="Akıllı Kürsü bağlantısı" readonly hidden>
+            <p id="ak-copy-status" role="status" aria-live="polite" class="ak-copy-status"></p>
+            <details class="ak-other-guide"><summary>Bu adımları göremiyor musunuz?</summary><p>Tarayıcınızın menüsünde <b>Yükle</b>, <b>Uygulamayı yükle</b> veya <b>Ana Ekrana Ekle</b> seçeneklerini arayın. Bulamazsanız bağlantıyı kopyalayıp iPhone/iPad'de Safari, Android'de Chrome ile açın.</p></details>
+            <button type="button" id="ak-dialog-done" class="ak-secondary ak-wide">Anladım, kapat</button>
+        </div>
+    </dialog>
     <script src="./pwa.js" defer></script>
 </body>
 </html>
