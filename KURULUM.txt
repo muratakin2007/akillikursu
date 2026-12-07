@@ -1,0 +1,31 @@
+AKILLI KÜRSÜ – PWA SÜRÜMÜ
+
+NETLIFY KURULUMU
+1. ZIP dosyasını açın. index.html, projeler.json, styles.css, pwa.js,
+   sw.js, manifest.webmanifest, _headers, _redirects ve icons klasörü aynı
+   yayın kökünde kalmalıdır.
+2. Mevcut Akıllı Kürsü Netlify sitesine bu klasörün içeriğini yükleyin.
+   Özel mevcut _headers/_redirects kurallarınız varsa yeni kurallarla birleştirin.
+3. HTTPS adresinde uygulamayı açın; ilk ziyaret sırasında internet açık olmalıdır.
+4. Android: Menü > Uygulamayı Yükle veya Chrome > Ana ekrana ekle.
+   iPhone/iPad: Safari > Paylaş > Ana Ekrana Ekle.
+   Masaüstü: Chrome/Edge yükleme simgesi veya tarayıcı menüsü.
+
+GÜNCELLEME VE ÇEVRİMDIŞI
+- projeler.json içeriğini aynı dosya adında güncellemeniz yeterlidir. Açılışta,
+  bağlantı geri geldiğinde, uygulamaya dönüldüğünde (en az 10 saniye geçmişse)
+  ve uygulama görünürken 60 saniyede bir veri yenilemesi denenir.
+- Ağdan gelen geçerli liste Cache Storage ve localStorage ile saklanır.
+  Bağlantı yoksa veya sunucuya erişilemiyorsa en son kayıt gösterilir.
+- Çevrimdışı durumda üstte uyarı ve varsa son kayıt zamanı görünür.
+- Arama, kategoriler, favoriler, tema ve liste görüntüleme cihazda çalışır.
+- Dış bağlantılar ayrı sitelerdir; bunların çevrimdışı çalışması garanti edilmez.
+- Tarayıcı depolaması silinirse ilk kurulum için yeniden internet gerekir.
+- Arayüzün kaynak dosyalarını değiştirirseniz sw.js içindeki SHELL sürümünü
+  artırın (örn. v1.0.1); yeni sürüm bir sonraki açılışta etkinleşir.
+- Harici CSS ve font bağımlılıkları kaldırılmıştır; sistem yazı tipi kullanılır.
+
+TEST
+JavaScript sözdizimi, service worker ağ/cache akışı ve geçersiz veri senaryosu
+simülasyonla kontrol edildi. Gerçek tarayıcı/telefon testi bu ortamda yapılamadı.
+Yayın sonrasında telefonunuzda uçak modu ve tekrar bağlantı testi yapın.
