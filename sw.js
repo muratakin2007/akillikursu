@@ -1,11 +1,11 @@
 'use strict';
-const SHELL = 'ak-kursu-shell-v1.2.0';
+const SHELL = 'ak-kursu-shell-v1.3.0';
 const DATA = 'ak-kursu-data-v1';
 const scope = self.registration.scope;
 const url = name => new URL(name, scope).href;
 const CATALOG = url('projeler.json');
-const ASSETS = ['index.html','styles.css','pwa-install.css','pwa.js','manifest.webmanifest','icons/icon-192.png','icons/icon-512.png','icons/maskable-512.png','icons/apple-touch-icon.png','icons/icon.svg'];
-const valid = data => Array.isArray(data) && data.every(app => app && typeof app === 'object' && !Array.isArray(app) && typeof app.adi === 'string' && app.adi.trim().length > 0 && typeof app.id === 'string' && app.id.trim().length > 0 && typeof app.url === 'string' && /^https?:\/\//i.test(app.url));
+const ASSETS = ['index.html','styles.css','pwa-install.css','pwa.js','news.js','news.css','manifest.webmanifest','icons/icon-192.png','icons/icon-512.png','icons/maskable-512.png','icons/apple-touch-icon.png','icons/icon.svg'];
+const valid = data => Array.isArray(data) && data.every(app => app && typeof app === 'object' && !Array.isArray(app) && typeof app.adi === 'string' && app.adi.trim().length > 0 && typeof app.id === 'string' && app.id.trim().length > 0 && typeof app.url === 'string' && /^https?:\/\//i.test(app.url)) && new Set(data.map(app => app.id)).size === data.length;
 async function networkCatalog() {
     const controller = new AbortController();
     const timer = setTimeout(() => controller.abort(), 6500);

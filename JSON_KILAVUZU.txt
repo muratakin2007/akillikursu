@@ -1,0 +1,55 @@
+AKILLI KÜRSÜ v1.3 – YENİLİK MERKEZİ / JSON YÖNETİMİ
+
+Mevcut katalog: 18 uygulama grubu, 23 kayıt. Bütün mevcut kimlikler, açıklamalar,
+URL'ler ve sıralama korunmuştur. Gerçek yayın tarihleri ve sürüm notları kaynakta
+bulunmadığı için eski kayıtlarda tarih null, yenilikler [] olarak bırakılmıştır.
+İsminde sürüm numarası olan kayıtların surum alanı doldurulmuştur.
+
+YENİ ALANLAR (isteğe bağlı)
+  surum: "1.7" veya "2.0 Beta"; bilinmiyorsa null.
+  yayinTarihi: "YYYY-MM-DD" (Türkiye tarihine göre); bilinmiyorsa null.
+  yenilikler: ["İlk değişiklik", "İkinci değişiklik"] veya [].
+  bildirim: true (varsayılan); false ise bu sürüm için bildirim oluşturulmaz.
+  duyuruTuru: "uygulama", "surum" veya null.
+Eski JSON dosyaları da çalışır; sürüm alanı yoksa adi içindeki v1.2 gibi ifade
+okunur. İkisi de varsa surum alanı esas alınır. Sürüm değiştirirken ikisini de
+birlikte güncelleyin. Yeni kayıtlar için id benzersiz olmalıdır. grupId sabit kalır.
+
+1. YENİ UYGULAMA: Yeni bir id ve daha önce kullanılmamış grupId ekleyin.
+2. YENİ SÜRÜM: Eski sürümler de kalacaksa aynı grupId ile yeni id ekleyin.
+   Önerilen sürümü grup içinde en öne alın; eskisini uygun şekilde Klasik yapın.
+   Tek kaydı güncelliyorsanız aynı id ile adi ve surum numarasını yükseltin.
+3. Yayın tarihi, değişiklikler ve duyuru türünü yazın; projeler.json dosyasını
+   mevcut Netlify sitesinde güncelleyin. Diğer PWA dosyalarını değiştirmek gerekmez.
+
+ÖRNEK (temsili; canlı kataloğa eklenmemiştir)
+{
+  "id": "ornek-v1.1",
+  "grupId": "ornek",
+  "surumTipi": "Onerilen",
+  "adi": "Örnek Uygulama v1.1",
+  "url": "https://example.com/",
+  "kategori": "Ofis",
+  "ikon": "📄",
+  "aciklama": "Uygulamanın açıklaması.",
+  "surum": "1.1",
+  "yayinTarihi": "2026-12-09",
+  "yenilikler": ["Yeni özellik eklendi.", "Performans iyileştirildi."],
+  "bildirim": true,
+  "duyuruTuru": "surum"
+}
+
+ETİKETLER: Geçerli yayın tarihi olan kayıtlar Türkiye takvimine göre ilk 7 gün
+etiketlenir. duyuruTuru ile YENİ UYGULAMA / YENİ SÜRÜM seçilir. Tarihi olmayan
+eski manuel duyur etiketleri aynen korunur; bunları kaldırmak için duyur alanını
+silin veya boş bırakın. Tarih verilmediyse sistem yayın tarihi uydurmaz.
+
+BİLDİRİMLER: Mevcut v1.2 yerel kataloğu varsa başlangıç karşılaştırması olarak
+kullanılır. İlk kez açan kullanıcıya tüm eski uygulamalar duyurulmaz; varsa
+son 7 gün içinde tarihli yayınlar gösterilir. Geçmiş, okunma durumu ve bilinen
+sürümler cihazın yerel depolamasında tutulur. Okunmamışlar silinmez; okunan
+geçmiş en son 200 kayıtla sınırlanır. Tarayıcı verileri silinirse geçmiş sıfırlanır.
+Aynı sürüm tekrar eklenirse tekrar bildirim üretilmez. Yeni bir id ile arşiv
+sürümü ekliyorsanız bildirim:false kullanabilirsiniz. Bilinmeyen sürüm numarasına
+sonradan bilgi eklenmesi tek başına yeni sürüm sayılmaz.
+Uygulama kapalıyken sistem bildirimi gönderilmez; Web Push kullanılmaz.

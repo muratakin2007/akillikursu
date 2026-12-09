@@ -1,51 +1,36 @@
-AKILLI KÜRSÜ – AKILLI PWA v1.2
+AKILLI KÜRSÜ – AKILLI PWA v1.3 | Yenilik Merkezi
 
-NETLIFY KURULUMU
-1. ZIP dosyasını açın. Tüm dosya ve klasörleri aynı yayın kökünde tutun.
-2. Mevcut Akıllı Kürsü Netlify projenize klasörün içeriğini yükleyin.
-   Özel _headers/_redirects kurallarınız varsa birleştirin.
-3. HTTPS adresinde internet açıkken ziyaret edin. Daha önce kurulu PWA varsa
-   service worker güncellemesi için uygulamayı kapatıp yeniden açın.
-   Eski simge cihazın ana ekranında kalırsa kaldırıp yeniden ekleyin.
+KURULUM
+1. ZIP içeriğinin tamamını mevcut Netlify sitenizin kök dizinine yükleyin.
+2. HTTPS üzerinden siteyi açın. Mevcut site adresini değiştirmeyin.
+3. Önceden kurulu PWA'larda yeni service worker etkinleşince bir kez kapatıp
+   yeniden açın; eski dosyalar görünüyorsa sayfayı yenileyin.
+4. iPhone / Android için ana sayfadaki Ana Ekrana Ekle asistanını kullanın.
 
-v1.2 YENİLİKLERİ
-- Mevcut kart tasarımı, renkler, düzen, arama, favoriler, paylaşım, kategori,
-  yazı boyutu ve sütun ayarları korunmuştur.
-- Tüm Sürümler düğmesi yalnızca birden fazla sürümü olan ana uygulama
-  kartlarında gösterilir. Tek sürümlü kartlarda HTML hidden niteliği ve
-  öncelikli CSS kuralı ile gizlenir. Grup bilgisi projeler.json'dan okunur.
-- Beş adet güncel 3D simge, dosya adları korunarak dahil edilmiştir.
-- PWA kurulumu için v1.1 akıllı kurulum asistanı korunmuştur.
-- Çevrimdışıyken bağlantı geri geldiğinde hemen sunucuya istek yapılır.
-  Güncelleme sırasında Çevrimdışı / Veriler güncelleniyor uyarısı gösterilir.
-  Geçerli veri alınır ve cihazda saklanırsa başarı bildirimi 3 saniye görünür.
-- Sunucuya ulaşılamazsa, JSON bozuksa veya yanıt önbellekten geldiyse son
-  geçerli veri korunur ve çevrimdışı uyarısı kaldırılmaz.
-- Açılış, yeniden bağlantı, ön plana dönüş ve periyodik kontrollerle yenilenir.
-  Görünürken normal kontrol 60 saniyede bir; başarısız denemelerde 15, 30,
-  ardından 60 saniye. Arka planda periyodik kontroller durur.
-- Aynı anda tek veri yenileme yürütülür. Bağlantı kesildiğinde aktif istek
-  iptal edilir; geri döndüğünde yeni kontrol yapılır. Liste değişmedikçe
-  kartlar yeniden çizilmez. Güncel veri kaydedilemezse depolama uyarısı çıkar.
-- Aynı manifest kimliği ve eski katalog saklama alanı korunur. Site dışı
-  uygulamaların çevrimdışı çalışması kendi altyapılarına bağlıdır.
-- Cihazın tarayıcı depolaması temizlenirse yeniden internet gerekebilir.
+YENİLİKLER
+- Açılışta okunmamış yenilik varsa Neler Yeni? penceresi.
+- Üst başlıkta zil, okunmamış sayaç ve cihazda saklanan geçmiş.
+- Uygulama açıkken yeni kayıt alınırsa kısa bildirim; modal zorla açılmaz.
+- Tümünü gördüm ve tekil okundu işaretleme; daha sonra incele seçeneği.
+- Yeni grup, yeni sürüm kimliği, aynı kimlikte yükselen sürüm, Beta/kararlı ayrımı.
+- Tarihe bağlı 7 günlük etiket, geriye dönük uyumlu JSON alanları.
+- v1.2 kart tasarımı, 3D ikonlar, kurulum asistanı, favoriler ve yerel katalog korunur.
+- İnternet geri gelince güncel liste alınır; geçersiz/kopya kimlikli JSON reddedilir.
 
-YAYINDAN SONRA KONTROL
-1. Android ve iPhone'da ana ekrana ekleyin. Yeni 3D simgeyi kontrol edin.
-2. PratikPDF gibi çok sürümlü ve Okul Sergi 3D gibi tek sürümlü uygulamalara
-   bakın. Yalnızca birincide Tüm Sürümler düğmesi görünmeli.
-3. İnternet açıkken kataloğu yükleyin. Uçak modunu açın ve uygulamayı yeniden
-   açın. Katalog ve arama çalışmalı; Çevrimdışı uyarısı görünmeli.
-4. Uçak modunu kapatın. Güncel liste alındıktan sonra uyarı kalkmalı.
-5. projeler.json'a geçici bir farklı sürüm ekleyip yayınlayın. Uygulamayı
-   ön plana alın; yeni sürüm sayısını kontrol edin. Test kaydını kaldırın.
-6. Sunucu erişimi kesildiğinde kayıtlı listenin korunduğunu doğrulayın.
+YAYIN SONRASI KONTROLLER (bir test kopyasında)
+1. İlk açılış: 18 grup görünmeli; tarihi olmayan mevcut kayıtlar bildirim üretmemeli.
+2. JSON_KILAVUZU.txt örneğini kendi test kayıtlarınızla kullanarak yeni grup ekleyin.
+3. Aynı grup içinde yeni id ile sürüm ekleyin, ayrıca aynı id'de sürüm yükseltin.
+4. Uygulamayı yeniden açın. Yenilik penceresinde doğru bildirimler görünmeli.
+5. Daha sonra incele ile kapatın, zilden erişin; Tümünü gördüm ile işaretleyin.
+6. Yeniden açıldığında okunan bildirimler pencereyi tetiklememeli.
+7. Uçak modunda tekrar açın; kayıtlı katalog ve bildirim geçmişi görünmeli.
+8. Çevrimdışıyken sunucudaki JSON'u değiştirip bağlantıyı geri açın; güncel liste
+   alınmalı, yeni bildirim sayacı değişmeli ve çevrimdışı çubuğu kalkmalı.
+9. Bozuk JSON/kopya id ile güncelleme deneyin; eski katalog korunmalı.
+10. iPhone ve Android küçük ekranlarında zil, başlık ve menüyü kontrol edin.
 
-TEST DURUMU
-- JavaScript sözdizimi, simge boyutları ve v1.1 ile dosya karşılaştırması OK.
-- Node simülasyonları: katalog gruplama, değişmeyen veri, çevrimdışı durum,
-  bozuk JSON ve önbellek yanıtı, yeniden bağlantı, sürüm ekleme/çıkarma,
-  cihazda veri saklama, service worker ağ/önbellek ayrımı başarılı.
-- Chromium yerel site erişimi ortam politikası tarafından engellendi.
-  Gerçek tarayıcıda görsel kontrol ve fiziksel cihaz testleri yapılmadı.
+TEST DURUMU: JavaScript sözdizimi, HTML benzersiz id ve sürüm algılama mantığı
+Node.js testleri başarılı. Yerel Chromium navigasyonu ortam politikası tarafından
+engellendi (ERR_BLOCKED_BY_ADMINISTRATOR). Gerçek tarayıcı/PWA ve telefon testleri
+yayın sonrası yapılmalıdır. Test kayıtları gerçek kataloğa eklenmemiştir.

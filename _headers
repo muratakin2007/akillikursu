@@ -12,3 +12,8 @@
 
 /icons/*
   Cache-Control: no-cache
+
+/news.js
+  Cache-Control: no-cache
+/news.css
+  Cache-Control: no-cache

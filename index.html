@@ -22,6 +22,8 @@
     <link rel="apple-touch-icon" href="./icons/apple-touch-icon.png">
     <link rel="stylesheet" href="./styles.css">
     <link rel="stylesheet" href="./pwa-install.css">
+    <link rel="stylesheet" href="./news.css">
+    <script src="./news.js"></script>
 
     <script>
         try {
@@ -215,6 +217,9 @@
                     <svg class="h-5 w-5 block dark:hidden" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z" /></svg>
                 </button>
 
+                <button type="button" id="ak-news-bell" class="ak-news-bell" aria-label="Bildirimler" aria-haspopup="dialog" title="Neler Yeni?">
+                    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9M10 21h4"/></svg><span id="ak-news-count" class="ak-news-count" hidden></span>
+                </button>
                 <div class="relative">
                     <button id="mobileMenuBtn" class="p-3 rounded-xl bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700 text-slate-600 dark:text-slate-400 transition-all active:scale-95 touch-manipulation" aria-label="Menüyü Aç" aria-expanded="false" aria-haspopup="true">
                         <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
@@ -711,11 +716,11 @@
         const DATA_CACHE = 'ak-kursu-data-v1';
 
         function validCatalog(data) {
-            return Array.isArray(data) && data.every(app => app && typeof app === 'object' && !Array.isArray(app) && typeof app.adi === 'string' && app.adi.trim().length > 0 && typeof app.id === 'string' && app.id.trim().length > 0 && typeof app.url === 'string' && /^https?:\/\//i.test(app.url));
+            return Array.isArray(data) && data.every(app => app && typeof app === 'object' && !Array.isArray(app) && typeof app.adi === 'string' && app.adi.trim().length > 0 && typeof app.id === 'string' && app.id.trim().length > 0 && typeof app.url === 'string' && /^https?:\/\//i.test(app.url)) && new Set(data.map(app => app.id)).size === data.length;
         }
 
         function displayCatalog(rawData) {
-            const signature = JSON.stringify(rawData);
+            const signature = JSON.stringify(rawData) + "|" + Math.floor((Date.now()+3*3600000)/86400000);
             if (renderedSignature === signature) return;
                 const groups = Object.create(null);
                 const seenIds = new Set();
@@ -798,6 +803,7 @@
         function useSnapshot(snapshot) {
             if (!snapshot || !validCatalog(snapshot.data)) return false;
             displayCatalog(snapshot.data);
+            window.AKNews?.cached(snapshot.data);
             currentSnapshot = snapshot;
             return true;
         }
@@ -880,6 +886,7 @@
                     if (!validCatalog(data)) throw new Error('Geçersiz katalog');
                     if (epoch !== networkEpoch || !navigator.onLine) return;
                     const snapshot = {data, savedAt:Date.now()};
+                    window.AKNews?.accept(data);
                     useSnapshot(snapshot);
                     const stored = await persistSnapshot(snapshot);
                     if (epoch !== networkEpoch || !navigator.onLine) return;
@@ -897,6 +904,7 @@
             })().finally(() => {
                 activeSyncController = null;
                 syncInProgress = null;
+                window.AKNews?.finishStartup();
                 const queued = syncQueued; syncQueued = false;
                 if (queued && !document.hidden) fetchProjects();
                 else scheduleSync();
@@ -1136,11 +1144,12 @@
                 card.id = `project-${normalizeText(project.adi)}`;
                 card.style.animation = `fadeInUp 0.4s ease forwards ${index * 0.05}s`;
                 
-                if (project.duyur && project.duyur.trim() !== "") {
+                const ribbonLabel = window.AKNews?.ribbon(project) ?? String(project.duyur || "");
+                if (ribbonLabel) {
                     const ribbonContainer = clone.querySelector('[data-element="ribbon-container"]');
                     const ribbonText = clone.querySelector('[data-element="ribbon-text"]');
                     ribbonContainer.classList.remove('hidden');
-                    ribbonText.textContent = project.duyur.toUpperCase();
+                    ribbonText.textContent = ribbonLabel.toUpperCase();
                     clone.querySelector('[data-element="badge-container"]').classList.add('pr-14');
                 }
 
@@ -1900,7 +1909,7 @@
         });
 
         window.addEventListener('keydown', (e) => {
-            if (document.getElementById('ak-install-dialog')?.open) return;
+            if (document.getElementById('ak-install-dialog')?.open || document.getElementById('ak-news-dialog')?.open) return;
             const searchBar = document.getElementById('searchBar');
             
             if (searchBar && searchBar.value.length > 0 && (e.key === 'Escape' || (e.altKey && e.key === 'Backspace'))) {
@@ -1966,6 +1975,12 @@
             <button type="button" id="ak-dialog-done" class="ak-secondary ak-wide">Anladım, kapat</button>
         </div>
     </dialog>
+    <dialog id="ak-news-dialog" class="ak-news-dialog" aria-labelledby="ak-news-title">
+        <div class="ak-news-header"><img src="./icons/icon-192.png" alt=""><div class="ak-news-header-copy"><h2 id="ak-news-title">Akıllı Kürsü'de Neler Yeni?</h2><p id="ak-news-subtitle" aria-live="polite"></p></div><button type="button" id="ak-news-close" class="ak-icon-btn" aria-label="Kapat">×</button></div>
+        <div id="ak-news-list" class="ak-news-list"></div>
+        <div class="ak-news-footer"><button type="button" class="ak-primary" id="ak-news-all">Tümünü gördüm</button><button type="button" class="ak-secondary" id="ak-news-later">Daha sonra incele / Kapat</button></div>
+    </dialog>
+    <div id="ak-news-toast" class="ak-news-toast" hidden><button type="button" id="ak-news-toast-open"><strong>Akıllı Kürsü'de yenilik var!</strong><span id="ak-news-toast-text" role="status" aria-live="polite"></span></button><button type="button" class="ak-icon-btn" id="ak-news-toast-close" aria-label="Bildirimi kapat">×</button></div>
     <script src="./pwa.js" defer></script>
 </body>
 </html>
