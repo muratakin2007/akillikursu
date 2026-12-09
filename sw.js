@@ -1,5 +1,5 @@
 'use strict';
-const SHELL = 'ak-kursu-shell-v1.3.0';
+const SHELL = 'ak-kursu-shell-v1.3.1';
 const DATA = 'ak-kursu-data-v1';
 const scope = self.registration.scope;
 const url = name => new URL(name, scope).href;
